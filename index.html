@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autoévaluation — Cas Kirassur | BTS SIO SLAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:       #0e1a2e;
+  --navy-light: #162339;
+  --navy-mid:   #1f3355;
+  --blue:       #3b82f6;
+  --blue-dim:   #1d4ed8;
+  --blue-pale:  #dbeafe;
+  --gold:       #f59e0b;
+  --gold-pale:  #fef3c7;
+  --green:      #10b981;
+  --green-pale: #d1fae5;
+  --red:        #ef4444;
+  --red-pale:   #fee2e2;
+  --orange:     #f97316;
+  --white:      #ffffff;
+  --gray-50:    #f8fafc;
+  --gray-100:   #f1f5f9;
+  --gray-200:   #e2e8f0;
+  --gray-300:   #cbd5e1;
+  --gray-400:   #94a3b8;
+  --gray-500:   #64748b;
+  --gray-600:   #475569;
+  --gray-700:   #334155;
+  --gray-800:   #1e293b;
+  --sidebar-w:  290px;
+  --fn-display: 'Syne', sans-serif;
+  --fn-body:    'Source Serif 4', Georgia, serif;
+  --fn-mono:    'JetBrains Mono', 'Courier New', monospace;
+  --r:          10px;
+  --sh-sm:      0 1px 4px rgba(0,0,0,.07);
+  --sh-md:      0 4px 20px rgba(0,0,0,.1);
+  --sh-lg:      0 12px 40px rgba(0,0,0,.18);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+body {
+  font-family: var(--fn-body);
+  background: var(--gray-50);
+  color: var(--gray-800);
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ─── SIDEBAR ─────────────────────────────────────────── */
+.sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  background: var(--navy);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 1px solid rgba(255,255,255,.04);
+}
+
+.sidebar-brand {
+  padding: 22px 22px 16px;
+  border-bottom: 1px solid var(--navy-mid);
+}
+.sidebar-brand .bts-tag {
+  font-family: var(--fn-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.sidebar-brand h1 {
+  font-family: var(--fn-display);
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.25;
+}
+.sidebar-brand .sub {
+  font-size: 11px;
+  color: var(--gray-400);
+  margin-top: 4px;
+}
+
+.progress-wrap {
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--navy-mid);
+}
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--gray-400);
+  margin-bottom: 6px;
+}
+.progress-meta .pval { color: var(--gold); font-family: var(--fn-display); font-weight: 700; }
+.progress-track { height: 3px; background: var(--navy-mid); border-radius: 2px; overflow: hidden; }
+.progress-fill  { height: 100%; background: linear-gradient(90deg, var(--blue), var(--gold)); border-radius: 2px; transition: width .4s ease; width: 0%; }
+
+.nav-scroll { flex: 1; overflow-y: auto; padding: 6px 0; }
+.nav-scroll::-webkit-scrollbar { width: 3px; }
+.nav-scroll::-webkit-scrollbar-thumb { background: var(--navy-mid); border-radius: 2px; }
+
+.nav-group-label {
+  padding: 10px 22px 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--fn-display);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.nav-group-label .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.nav-group-label .pts { color: var(--gray-500); font-weight: 400; text-transform: none; letter-spacing: 0; }
+
+.dossier-A .nav-group-label { color: #60a5fa; }
+.dossier-A .dot { background: #60a5fa; }
+.dossier-B .nav-group-label { color: #a78bfa; }
+.dossier-B .dot { background: #a78bfa; }
+.dossier-C .nav-group-label { color: #34d399; }
+.dossier-C .dot { background: #34d399; }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 22px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: all .14s;
+  user-select: none;
+}
+.nav-item:hover { background: rgba(255,255,255,.04); border-left-color: rgba(255,255,255,.1); }
+.nav-item.active { background: rgba(59,130,246,.14); border-left-color: var(--blue); }
+.nav-item .qn {
+  font-family: var(--fn-display);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  min-width: 36px;
+}
+.nav-item .qt {
+  font-size: 12px;
+  color: var(--gray-400);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-item.active .qt { color: #fff; }
+.nav-item .qs {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--navy-mid);
+  border: 1px solid var(--navy-mid);
+}
+.nav-item .qs.answered { background: var(--blue); border-color: var(--blue); }
+.nav-item .qs.evaluated { background: var(--green); border-color: var(--green); }
+
+.sidebar-footer {
+  padding: 12px 22px;
+  border-top: 1px solid var(--navy-mid);
+  display: flex;
+  gap: 8px;
+}
+.btn-sft {
+  flex: 1; padding: 8px 6px;
+  border: 1px solid var(--navy-mid);
+  border-radius: 7px;
+  background: transparent;
+  color: var(--gray-400);
+  font-size: 11px;
+  font-family: var(--fn-display);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .14s;
+  text-align: center;
+  letter-spacing: .03em;
+}
+.btn-sft:hover { background: var(--navy-mid); color: #fff; }
+.btn-sft.active-edit { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+
+/* ─── MAIN ─────────────────────────────────────────────── */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+
+.edit-banner {
+  display: none; background: var(--gold); color: var(--navy);
+  text-align: center; padding: 7px 12px;
+  font-family: var(--fn-display); font-size: 12px; font-weight: 800;
+  letter-spacing: .06em;
+}
+.edit-banner.show { display: block; }
+
+.top-bar {
+  padding: 13px 32px;
+  background: #fff;
+  border-bottom: 1px solid var(--gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.top-bar .breadcrumb {
+  font-family: var(--fn-display);
+  font-size: 12px;
+  color: var(--gray-400);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.top-bar .breadcrumb strong { color: var(--gray-700); }
+.api-pill {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--gray-400);
+  background: var(--gray-50); border: 1px solid var(--gray-200);
+  padding: 5px 12px; border-radius: 20px;
+  cursor: pointer; transition: all .14s;
+}
+.api-pill:hover { border-color: var(--gray-300); }
+.api-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gray-300); }
+.api-dot.on { background: var(--green); }
+
+.content-area {
+  flex: 1; overflow-y: auto; padding: 28px 32px;
+}
+.content-area::-webkit-scrollbar { width: 6px; }
+.content-area::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 3px; }
+
+/* ─── WELCOME ──────────────────────────────────────────── */
+.welcome {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  min-height: 72vh; text-align: center; padding: 40px;
+}
+.welcome-icon { font-size: 52px; margin-bottom: 20px; }
+.welcome h2 { font-family: var(--fn-display); font-size: 30px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+.welcome p { font-size: 15px; color: var(--gray-400); max-width: 440px; line-height: 1.65; margin-bottom: 28px; }
+.stats-row { display: flex; gap: 16px; margin-bottom: 32px; flex-wrap: wrap; justify-content: center; }
+.stat-box {
+  background: #fff; border: 1px solid var(--gray-200);
+  border-radius: var(--r); padding: 18px 24px; min-width: 110px;
+}
+.stat-box .sv { font-family: var(--fn-display); font-size: 30px; font-weight: 800; color: var(--navy); }
+.stat-box .sl { font-size: 12px; color: var(--gray-400); margin-top: 3px; }
+.dossier-pills { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.dpill {
+  padding: 8px 18px; border-radius: 20px;
+  font-family: var(--fn-display); font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: all .14s;
+}
+.dpill:hover { opacity: .85; transform: translateY(-1px); }
+
+/* ─── QUESTION CARD ────────────────────────────────────── */
+.q-card {
+  background: #fff;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--r);
+  box-shadow: var(--sh-sm);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.q-card-head {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--gray-100);
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.q-badge {
+  font-family: var(--fn-display); font-size: 13px; font-weight: 800;
+  background: var(--gray-100); color: var(--navy);
+  padding: 4px 10px; border-radius: 6px; white-space: nowrap;
+}
+.q-info { flex: 1; }
+.q-title { font-family: var(--fn-display); font-size: 17px; font-weight: 800; color: var(--navy); line-height: 1.3; margin-bottom: 4px; }
+.q-comp { font-size: 12px; color: var(--gray-400); font-style: italic; }
+.q-pts-badge {
+  font-family: var(--fn-display); font-size: 12px; font-weight: 800;
+  background: var(--navy); color: var(--gold);
+  padding: 4px 12px; border-radius: 20px; white-space: nowrap;
+}
+.q-body { padding: 20px 22px; }
+
+.q-text {
+  font-size: 15px; line-height: 1.7; margin-bottom: 16px;
+  padding: 14px 16px;
+  background: #eef5ff;
+  border-left: 4px solid var(--blue);
+  border-radius: 0 8px 8px 0;
+}
+
+/* ─── COLLAPSIBLES ─────────────────────────────────────── */
+.collap { margin-bottom: 10px; border: 1px solid var(--gray-200); border-radius: 8px; overflow: hidden; }
+.collap-hd {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 15px; cursor: pointer; user-select: none;
+  font-family: var(--fn-display); font-size: 12px; font-weight: 700;
+  letter-spacing: .04em; transition: background .14s;
+}
+.collap-hd svg { transition: transform .2s; flex-shrink: 0; }
+.collap-hd.open svg { transform: rotate(90deg); }
+
+.collap-hd.ctx-hd { background: var(--gray-50); color: var(--gray-600); }
+.collap-hd.ctx-hd:hover { background: var(--gray-100); }
+.collap-hd.aide-hd { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+.collap-hd.aide-hd:hover { background: var(--gold-pale); }
+.collap-hd.corr-hd { background: #f0fdf4; color: #065f46; border-color: #bbf7d0; }
+.collap-hd.corr-hd:hover { background: var(--green-pale); }
+
+.collap-bd { display: none; padding: 14px 16px; border-top: 1px solid var(--gray-200); }
+.collap-bd.open { display: block; }
+.collap-bd p { font-size: 14px; line-height: 1.7; margin-bottom: 8px; }
+.collap-bd p:last-child { margin-bottom: 0; }
+.collap-bd ul, .collap-bd ol { margin-left: 20px; font-size: 14px; line-height: 1.8; }
+
+.corr-body { background: #f0fdf4; }
+.corr-body p { font-size: 14px; line-height: 1.7; margin-bottom: 8px; }
+.corr-body code {
+  font-family: var(--fn-mono); font-size: 12px;
+  background: #d1fae5; color: #065f46;
+  padding: 1px 5px; border-radius: 4px;
+}
+
+/* ─── CODE BLOCK ───────────────────────────────────────── */
+.codeblock {
+  background: #0f172a; color: #e2e8f0;
+  border-radius: 8px; padding: 14px 16px;
+  font-family: var(--fn-mono); font-size: 12.5px; line-height: 1.65;
+  overflow-x: auto; white-space: pre; margin: 8px 0;
+}
+.codeblock .c  { color: #475569; }
+.codeblock .kw { color: #7dd3fc; }
+.codeblock .st { color: #86efac; }
+.codeblock .hl { background: rgba(251,191,36,.12); display: block; margin: 0 -16px; padding: 0 16px; }
+
+/* ─── ANSWER ────────────────────────────────────────────── */
+.ans-section { margin-top: 16px; }
+.ans-label {
+  font-family: var(--fn-display); font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--gray-400); margin-bottom: 7px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.ans-label .char-count { color: var(--gray-300); font-weight: 400; font-size: 11px; font-family: var(--fn-mono); }
+.ans-ta {
+  width: 100%; min-height: 130px;
+  padding: 13px 15px;
+  border: 2px solid var(--gray-200);
+  border-radius: 8px;
+  font-family: var(--fn-body);
+  font-size: 14px; line-height: 1.65;
+  color: var(--gray-800); resize: vertical;
+  transition: border-color .15s;
+}
+.ans-ta:focus { outline: none; border-color: var(--blue); }
+.ans-ta.code-mode { font-family: var(--fn-mono); font-size: 13px; background: var(--gray-50); }
+
+/* ─── BUTTONS ───────────────────────────────────────────── */
+.actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+.btn {
+  padding: 9px 18px; border-radius: 8px;
+  font-family: var(--fn-display); font-size: 12px; font-weight: 800;
+  cursor: pointer; border: 2px solid transparent;
+  transition: all .14s;
+  display: inline-flex; align-items: center; gap: 6px;
+  letter-spacing: .04em; white-space: nowrap;
+}
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-ai  { background: var(--blue);  color: #fff; border-color: var(--blue); }
+.btn-ai:hover:not(:disabled)  { background: var(--blue-dim); border-color: var(--blue-dim); }
+.btn-gold{ background: var(--gold);  color: var(--navy); border-color: var(--gold); }
+.btn-gold:hover { background: #d97706; }
+.btn-ghost{ background: transparent; color: var(--gray-500); border-color: var(--gray-200); }
+.btn-ghost:hover { border-color: var(--gray-400); color: var(--gray-700); }
+.btn-sm { padding: 6px 12px; font-size: 11px; }
+
+.spinner {
+  display: inline-block; width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,.3);
+  border-top-color: #fff; border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── AI RESULT ─────────────────────────────────────────── */
+.eval-panel { margin-top: 14px; border: 1px solid var(--gray-200); border-radius: 10px; overflow: hidden; }
+.eval-head {
+  padding: 14px 20px; background: var(--navy);
+  display: flex; align-items: center; gap: 12px;
+}
+.eval-head-title { font-family: var(--fn-display); font-size: 13px; font-weight: 700; color: #fff; flex: 1; }
+.eval-score { font-family: var(--fn-display); font-size: 24px; font-weight: 800; color: var(--gold); }
+.eval-score sup { font-size: 13px; color: var(--gray-400); }
+.eval-body { padding: 18px 20px; background: #fff; }
+
+.niveau-badge {
+  display: inline-block; padding: 4px 12px; border-radius: 20px;
+  font-family: var(--fn-display); font-size: 11px; font-weight: 800;
+  margin-bottom: 14px;
+}
+.niv-excellent { background: var(--green-pale); color: #065f46; }
+.niv-bon       { background: var(--blue-pale);  color: #1e40af; }
+.niv-partiel   { background: var(--gold-pale);  color: #92400e; }
+.niv-non       { background: var(--red-pale);   color: #991b1b; }
+
+.eval-sec-title {
+  font-family: var(--fn-display); font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .09em;
+  color: var(--gray-400); margin: 14px 0 7px;
+}
+.eval-list { list-style: none; }
+.eval-list li {
+  font-size: 13px; line-height: 1.55; padding: 3px 0;
+  display: flex; gap: 8px;
+}
+.eval-list.pos li::before { content: '✓'; color: var(--green); font-weight: 800; flex-shrink: 0; }
+.eval-list.neg li::before { content: '◦'; color: var(--red);   font-weight: 800; flex-shrink: 0; }
+.eval-comment {
+  margin-top: 10px; padding: 11px 14px;
+  background: var(--gray-50); border-radius: 7px;
+  border-left: 3px solid var(--blue);
+  font-size: 14px; line-height: 1.65; color: var(--gray-600);
+}
+.eval-conseil {
+  margin-top: 10px; padding: 11px 14px;
+  background: var(--gold-pale); border-radius: 7px;
+  border-left: 3px solid var(--gold);
+  font-size: 14px; line-height: 1.65; color: #92400e;
+}
+
+/* ─── EDIT MODE ─────────────────────────────────────────── */
+[contenteditable="true"] {
+  outline: 2px dashed var(--gold);
+  border-radius: 4px;
+  padding: 2px 4px;
+  background: rgba(245,158,11,.06);
+  cursor: text;
+}
+
+/* ─── MODAL ─────────────────────────────────────────────── */
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(14,26,46,.85);
+  z-index: 9999; align-items: center; justify-content: center;
+}
+.overlay.open { display: flex; }
+.modal {
+  background: #fff; border-radius: 14px;
+  padding: 32px; max-width: 460px; width: 100%; margin: 20px;
+  box-shadow: var(--sh-lg);
+}
+.modal h3 { font-family: var(--fn-display); font-size: 20px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+.modal p.desc { font-size: 14px; color: var(--gray-400); line-height: 1.55; margin-bottom: 22px; }
+.form-label { display: block; font-family: var(--fn-display); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--gray-400); margin-bottom: 6px; }
+.form-input {
+  width: 100%; padding: 10px 13px;
+  border: 2px solid var(--gray-200); border-radius: 8px;
+  font-family: var(--fn-mono); font-size: 13px; color: var(--gray-800);
+  transition: border-color .14s; margin-bottom: 14px;
+}
+.form-input:focus { outline: none; border-color: var(--blue); }
+.form-hint { font-size: 12px; color: var(--gray-400); margin-top: -10px; margin-bottom: 14px; line-height: 1.45; }
+.modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+
+/* ─── NAVIGATION CONTROLS ───────────────────────────────── */
+.nav-controls {
+  padding: 12px 32px; background: #fff;
+  border-top: 1px solid var(--gray-200);
+  display: flex; justify-content: space-between; align-items: center;
+  flex-shrink: 0;
+}
+.nav-info { font-size: 12px; color: var(--gray-400); font-family: var(--fn-display); }
+
+/* ─── SCORE TOTAL ───────────────────────────────────────── */
+.score-footer {
+  padding: 10px 22px;
+  border-top: 1px solid var(--navy-mid);
+  font-size: 12px;
+  color: var(--gray-400);
+  display: flex;
+  justify-content: space-between;
+}
+.score-footer .sv { color: var(--gold); font-family: var(--fn-display); font-weight: 700; }
+
+@media (max-width: 720px) {
+  .sidebar { display: none; }
+  .content-area { padding: 16px; }
+  .nav-controls { padding: 12px 16px; }
+  .top-bar { padding: 12px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ SIDEBAR ═══════════════════════════════════════ -->
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <div class="bts-tag">BTS SIO · SLAM · Session 2025</div>
+    <h1>Cas Kirassur</h1>
+    <div class="sub">U7 — Cybersécurité · Autoévaluation</div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span>Progression</span>
+      <span class="pval" id="prog-txt">0 / 16 questions</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="prog-bar"></div></div>
+  </div>
+
+  <div class="nav-scroll" id="nav-scroll"></div>
+
+  <div class="score-footer">
+    <span>Score IA estimé</span>
+    <span class="sv" id="total-score">0 / 80</span>
+  </div>
+  <div class="sidebar-footer">
+    <button class="btn-sft" id="btn-api" onclick="openApiModal()">🔑 Clé API</button>
+    <button class="btn-sft" id="btn-edit" onclick="toggleEditMode()">✏️ Édition</button>
+  </div>
+</nav>
+
+<!-- ═══════ MAIN ═══════════════════════════════════════════ -->
+<div class="main">
+  <div class="edit-banner" id="edit-banner">
+    ✏️ MODE ÉDITION ACTIF — Cliquez sur les corrections / aides pour les modifier · Sauvegardé automatiquement
+  </div>
+  <div class="top-bar">
+    <div class="breadcrumb" id="breadcrumb">Cas Kirassur — <strong>Accueil</strong></div>
+    <div class="api-pill" onclick="openApiModal()">
+      <div class="api-dot" id="api-dot"></div>
+      <span id="api-label">IA non configurée</span>
+    </div>
+  </div>
+
+  <div class="content-area" id="content-area">
+    <!-- Welcome screen injected by JS -->
+  </div>
+
+  <div class="nav-controls">
+    <button class="btn btn-ghost btn-sm" id="btn-prev" onclick="navigate(-1)" disabled>← Précédent</button>
+    <span class="nav-info" id="nav-info"></span>
+    <button class="btn btn-ghost btn-sm" id="btn-next" onclick="navigate(1)">Suivant →</button>
+  </div>
+</div>
+
+<!-- ═══════ API KEY MODAL ═══════════════════════════════════ -->
+<div class="overlay" id="api-modal">
+  <div class="modal">
+    <h3>🔑 Clé API Anthropic</h3>
+    <p class="desc">Saisissez votre clé API Anthropic pour activer l'évaluation par IA. Elle est stockée uniquement dans votre navigateur (sessionStorage).</p>
+    <label class="form-label">Clé API (sk-ant-...)</label>
+    <input type="password" class="form-input" id="api-key-input" placeholder="sk-ant-api03-...">
+    <div class="form-hint">Obtenez votre clé sur console.anthropic.com. Elle n'est jamais envoyée ailleurs qu'à l'API Anthropic.</div>
+    <label class="form-label" style="margin-top:4px;">Modèle (optionnel)</label>
+    <input type="text" class="form-input" id="model-input" value="claude-sonnet-4-20250514" placeholder="claude-sonnet-4-20250514">
+    <div class="modal-actions">
+      <button class="btn btn-ai" onclick="saveApiKey()">Valider</button>
+      <button class="btn btn-ghost" onclick="closeModal('api-modal')">Annuler</button>
+      <button class="btn btn-ghost btn-sm" onclick="clearApiKey()" style="margin-left:auto; color:var(--red);">Effacer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ EDIT SAVE MODAL (simple save confirmation) ═════ -->
+<div class="overlay" id="save-modal">
+  <div class="modal" style="max-width:360px; text-align:center;">
+    <div style="font-size:40px; margin-bottom:12px;">✅</div>
+    <h3>Modifications sauvegardées</h3>
+    <p class="desc" style="margin-bottom:0;">Les corrections et aides ont été mises à jour dans le localStorage du navigateur.</p>
+    <div class="modal-actions" style="justify-content:center; margin-top:16px;">
+      <button class="btn btn-gold" onclick="closeModal('save-modal')">OK</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ DATA & LOGIC ════════════════════════════════════ -->
+<script>
+/* ════════════════════════════════════════════════════════
+   DONNÉES DU CAS — Modifiables via le mode Édition
+   ou directement dans ce fichier HTML
+   ════════════════════════════════════════════════════════ */
+const EXAM = {
+  totalPoints: 80,
+  questions: [
+    /* ── DOSSIER A ──────────────────────────────────── */
+    {
+      id:'A1-1', dossier:'A', numero:'A1.1', points:4, isCode:false,
+      title:'Justification du choix du trigger',
+      competence:'Cybersécurité applicative — Prendre en compte la sécurité dans un projet de développement',
+      question:`Justifier le choix retenu d'utiliser un <strong>déclencheur (trigger)</strong> pour réaliser le contrôle plutôt qu'un contrôle côté application.`,
+      contexte:`<p>Kirassur doit contrer les fausses déclarations de sinistres <em>Bris de glace</em>. Deux solutions ont été étudiées :</p>
+<ul><li>Réaliser le contrôle au niveau du <strong>code applicatif</strong></li>
+<li>Réaliser le contrôle au niveau de la <strong>base de données via un trigger</strong></li></ul>
+<p>La solution (b) a été retenue.</p>`,
+      docCode: null,
+      aide:`<p>💡 Pensez à l'avantage sécuritaire d'un contrôle effectué <em>au plus près de la donnée</em>.</p>
+<p>Imaginez comment un attaquant pourrait <em>contourner</em> un contrôle uniquement applicatif…</p>
+<p><strong>Pistes :</strong> injection SQL, accès direct à la BDD, faille dans le code applicatif, multi-applications accédant à la même BDD.</p>`,
+      correction:`<p>Le contrôle au niveau de la base de données est plus judicieux car il est <strong>plus sécurisé</strong>.</p>
+<p>Le déclencheur agit <strong>au plus près de la donnée</strong>, ce qui limite les risques de contournement par un utilisateur malveillant ou une faille applicative.</p>
+<p>Un contrôle uniquement côté applicatif peut être contourné, par exemple via une <strong>attaque par injection SQL</strong> qui permettrait de modifier directement les données sans passer par l'application.</p>
+<p><em>Niveaux : Excellente maîtrise = justification + exemple de contournement | Maîtrise partielle = justification sans exemple</em></p>`
+    },
+    {
+      id:'A1-2a', dossier:'A', numero:'A1.2a', points:4, isCode:false,
+      title:'Expliquer la requête du trigger (lignes 15–20)',
+      competence:'Cybersécurité applicative — Prévenir les attaques',
+      question:`Expliquer ce que permet de faire la <strong>requête située lignes 15 à 20</strong> du trigger (Document A1).`,
+      contexte:`<p>Extrait du trigger (Document A1) — lignes 15 à 20 à analyser :</p>`,
+      docCode:`-- Lignes 15 à 20 du trigger (Document A1)
+SELECT COUNT(*) INTO nbSinDeclare
+FROM Sinistre S
+  JOIN Garantie G ON G.id = S.idGarantie
+WHERE S.idContrat = NEW.idContrat
+  AND S.idGarantie = NEW.idGarantie
+  AND S.dateDeclaration >= SUBDATE(NOW(), INTERVAL periodeRef DAY);
+
+-- Contexte : variables disponibles
+-- nbSinDeclare   → reçoit le résultat du COUNT
+-- NEW.idContrat  → identifiant du contrat du nouveau sinistre
+-- NEW.idGarantie → identifiant de la garantie du nouveau sinistre
+-- periodeRef     → durée de la période de référence (en jours)`,
+      aide:`<p>💡 Analysez chaque composant de la requête :</p>
+<ul>
+<li><code>COUNT(*) INTO nbSinDeclare</code> → que compte-t-on ? où va le résultat ?</li>
+<li><code>WHERE S.idContrat = NEW.idContrat</code> → quel contrat ?</li>
+<li><code>S.idGarantie = NEW.idGarantie</code> → quelle garantie ?</li>
+<li><code>SUBDATE(NOW(), INTERVAL periodeRef DAY)</code> → quelle période ?</li>
+</ul>`,
+      correction:`<p>Cette requête <strong>compte le nombre de sinistres déclarés</strong> et stocke le résultat dans la variable <code>nbSinDeclare</code>.</p>
+<p>Elle compte :</p>
+<ul>
+<li>Les sinistres du <strong>même contrat</strong> que celui du nouveau sinistre (<code>NEW.idContrat</code>)</li>
+<li>De la <strong>même garantie</strong> (<code>NEW.idGarantie</code>)</li>
+<li>Sur la <strong>période de référence</strong> (les <code>periodeRef</code> derniers jours, calculés avec <code>SUBDATE</code>)</li>
+<li>De type <strong>Bris de glace</strong> (via la jointure sur la table Garantie)</li>
+</ul>
+<p><em>5 éléments à identifier : Excellente maîtrise = 5 éléments | -1 par élément manquant</em></p>`
+    },
+    {
+      id:'A1-2b', dossier:'A', numero:'A1.2b', points:4, isCode:true,
+      title:'Écrire le code SQL du traitement "À vérifier"',
+      competence:'Cybersécurité applicative — Prévenir les attaques',
+      question:`Écrire le code du traitement décrit lignes 22 et 23 du trigger permettant de placer le sinistre dans l'état <strong>«&nbsp;À vérifier&nbsp;»</strong>.`,
+      contexte:`<p>Variables disponibles dans le trigger :</p>
+<ul>
+<li><code>nbSinDeclare</code> : nombre de sinistres déclarés (calculé aux lignes 15–20)</li>
+<li><code>nbMaxSinistres</code> : nombre maximum autorisé sur la période</li>
+<li><code>NEW.aVerifier</code> : champ à mettre à <code>'O'</code> si le sinistre doit être vérifié</li>
+</ul>`,
+      docCode: null,
+      aide:`<p>💡 Structure MySQL attendue : <code>IF...THEN...END IF</code></p>
+<ul>
+<li>Condition : comparer <code>nbSinDeclare</code> et <code>nbMaxSinistres</code></li>
+<li>Action : affecter la valeur <code>'O'</code> au champ <code>NEW.aVerifier</code> avec <code>SET</code></li>
+</ul>`,
+      correction:`<pre class="codeblock">IF (nbSinDeclare > nbMaxSinistres) THEN
+    SET NEW.aVerifier = 'O';
+END IF;</pre>
+<p><em>Remarque : le END IF n'est pas pénalisé s'il est absent.</em></p>
+<p><em>Niveaux : condition correcte (2pts) + affectation correcte (2pts) | -1 par erreur</em></p>`
+    },
+    {
+      id:'A1-2c', dossier:'A', numero:'A1.2c', points:4, isCode:true,
+      title:'Modifier le trigger — filtre "Bris de glace"',
+      competence:'Cybersécurité applicative — Prévenir les attaques',
+      question:`Modifier le trigger pour que le contrôle ne soit réalisé <strong>que pour les garanties «&nbsp;Bris de glace&nbsp;»</strong>. Indiquer les numéros de lignes concernés.`,
+      contexte:`<p>Le trigger récupère déjà la variable <code>libelleGarantie</code> à la ligne 11 (après la première requête SELECT). Il s'agit d'encadrer le bloc de traitement existant par un test conditionnel.</p>`,
+      docCode:`-- Structure du trigger (simplifiée)
+DELIMITER |
+CREATE TRIGGER verif_sinistre BEFORE INSERT ON Sinistre
+FOR EACH ROW
+BEGIN
+  DECLARE libelleGarantie VARCHAR(100);
+  DECLARE nbMaxSinistres INT;
+  DECLARE periodeRef      INT;
+  DECLARE nbSinDeclare    INT;
+
+  SELECT G.libelle INTO libelleGarantie          -- ligne 11
+    FROM Garantie G WHERE G.id = NEW.idGarantie;
+
+  SELECT G.nbMaxSinistres, G.periodeRef
+    INTO nbMaxSinistres, periodeRef
+    FROM Garantie G WHERE G.id = NEW.idGarantie;
+
+  SELECT COUNT(*) INTO nbSinDeclare              -- ligne 15
+    FROM Sinistre S
+    WHERE S.idContrat  = NEW.idContrat
+    AND   S.idGarantie = NEW.idGarantie
+    AND   S.dateDeclaration >= SUBDATE(NOW(),
+                                INTERVAL periodeRef DAY); -- ligne 20
+
+  -- Lignes 22-23 : traitement (complété à la question b)
+  IF (nbSinDeclare > nbMaxSinistres) THEN
+    SET NEW.aVerifier = 'O';
+  END IF;
+
+END |                                            -- fin du trigger
+DELIMITER ;`,
+      aide:`<p>💡 Ajoutez deux lignes :</p>
+<ol>
+<li><strong>Après la ligne 11</strong> (récupération de libelleGarantie) : <code>IF (libelleGarantie = "Bris de glace") THEN</code></li>
+<li><strong>Avant le dernier END</strong> (fin du trigger) : <code>END IF;</code></li>
+</ol>
+<p>Indiquez bien les numéros de lignes dans votre réponse.</p>`,
+      correction:`<p>Deux modifications :</p>
+<pre class="codeblock">-- Après la ligne 11 :
+IF (libelleGarantie = "Bris de glace") THEN
+
+  -- ... tout le traitement existant (lignes 12-23) ...
+
+-- Avant l'instruction END finale :
+END IF;</pre>
+<p><em>Remarque : la syntaxe "END IF" est attendue mais toute formulation équivalente est acceptée. -1 si absence de la fin du test, -1 si erreur syntaxique.</em></p>`
+    },
+    {
+      id:'A2-1', dossier:'A', numero:'A2.1', points:4, isCode:true,
+      title:'Modifier la requête SQL de la liste des sinistres',
+      competence:'Cybersécurité applicative — Prévenir les attaques',
+      question:`Modifier la requête associée à la liste des sinistres du gestionnaire pour qu'elle affiche uniquement les <strong>Bris de glace</strong>, place en premier les sinistres <strong>«&nbsp;À vérifier&nbsp;»</strong> et fasse apparaître le <strong>nom de l'assuré</strong>.`,
+      contexte:`<p>Nouvelles attentes :</p>
+<ul>
+<li>Afficher uniquement les sinistres de type <strong>«&nbsp;Bris de glace&nbsp;»</strong></li>
+<li>Placer en premier les sinistres <strong>à vérifier</strong></li>
+<li>Faire apparaître le <strong>nom de l'assuré</strong></li>
+</ul>`,
+      docCode:`-- Requête initiale (Document A3) :
+SELECT Contrat.id, Sinistre.numero, Sinistre.description,
+       Sinistre.dateSinistre, Sinistre.dateDeclaration,
+       Sinistre.dateEnregistrement, Garantie.libelle, Sinistre.aVerifier
+FROM Contrat
+  JOIN Sinistre  ON Contrat.id   = Sinistre.idContrat
+  JOIN Garantie  ON Garantie.id  = Sinistre.idGarantie
+WHERE Sinistre.dateCloture IS NULL
+AND   Sinistre.idGestionnaire = :idGestionnaireConnecte
+ORDER BY Sinistre.dateDeclaration`,
+      aide:`<p>💡 Trois modifications nécessaires :</p>
+<ol>
+<li><strong>SELECT</strong> : ajouter <code>Assure.nom</code></li>
+<li><strong>FROM/JOIN</strong> : ajouter <code>JOIN Assure ON Assure.id = Contrat.idAssure</code></li>
+<li><strong>WHERE</strong> : ajouter <code>AND Garantie.libelle = 'Bris de glace'</code></li>
+<li><strong>ORDER BY</strong> : <code>Sinistre.aVerifier DESC, Sinistre.dateDeclaration</code></li>
+</ol>`,
+      correction:`<pre class="codeblock">SELECT Contrat.id, <span class="st">Assure.nom,</span> Sinistre.numero, Sinistre.description,
+       Sinistre.dateSinistre, Sinistre.dateDeclaration,
+       Sinistre.dateEnregistrement, Garantie.libelle, Sinistre.aVerifier
+FROM Contrat
+  JOIN Sinistre  ON Contrat.id  = Sinistre.idContrat
+  JOIN Garantie  ON Garantie.id = Sinistre.idGarantie
+  <span class="st">JOIN Assure    ON Assure.id   = Contrat.idAssure</span>
+WHERE Sinistre.dateCloture IS NULL
+<span class="st">AND   Garantie.libelle = 'Bris de glace'</span>
+AND   Sinistre.idGestionnaire = :idGestionnaireConnecte
+ORDER BY <span class="st">Sinistre.aVerifier DESC,</span> Sinistre.dateDeclaration</pre>
+<p><em>Les ajouts sont surlignés. -1 par élément manquant : champ nom, jointure Assure, filtre Bris de glace, tri aVerifier DESC.</em></p>`
+    },
+
+    /* ── DOSSIER B ──────────────────────────────────── */
+    {
+      id:'B1-1a', dossier:'B', numero:'B1.1a', points:3, isCode:false,
+      title:'Événement redouté avec le protocole HTTP',
+      competence:'Sécuriser les équipements — Identifier les menaces et mettre en œuvre les défenses',
+      question:`Expliquer l'<strong>évènement redouté</strong> lors de l'utilisation du protocole HTTP pour transmettre les clés API des sociétés partenaires.`,
+      contexte:`<p>Les sociétés partenaires utilisent une <strong>clé API permanente</strong> incluse dans les URLs pour accéder aux services de Kirassur (ex: <code>/api/contrats?cleAPI=ABCD-1234...</code>). Kirassur envisage de passer à HTTPS.</p>`,
+      docCode: null,
+      aide:`<p>💡 HTTP ne chiffre pas les données. Que peut-il se passer si la clé API transite <em>en clair</em> sur internet ?</p>
+<p>Mots-clés utiles : interception, écoute réseau (sniffing), confidentialité, intégrité.</p>`,
+      correction:`<p>Si on utilise HTTP, les échanges sur internet <strong>ne sont pas chiffrés</strong>. Il est possible de <strong>capturer le trafic réseau</strong> (écoute passive / sniffing) et de récupérer la clé API qui donne accès à tous les contrats gérés par la société partenaire.</p>
+<p>Risques : <strong>perte de confidentialité</strong> (données accessibles) et <strong>d'intégrité</strong> (données potentiellement modifiées).</p>
+<p><em>Excellente maîtrise = risque de récupération de la clé API + impacts confidentialité et intégrité.</em></p>`
+    },
+    {
+      id:'B1-1b', dossier:'B', numero:'B1.1b', points:2, isCode:false,
+      title:'Protection offerte par HTTPS',
+      competence:'Sécuriser les équipements — Identifier les menaces et mettre en œuvre les défenses',
+      question:`Expliquer comment le protocole <strong>HTTPS</strong> protège de l'évènement redouté identifié.`,
+      contexte:`<p>Même contexte que B1.1a — la clé API permanente transite avec les requêtes.</p>`,
+      docCode: null,
+      aide:`<p>💡 HTTPS = HTTP + chiffrement TLS/SSL. Quel est l'effet du chiffrement sur une interception ?</p>`,
+      correction:`<p>Le protocole HTTPS utilise le <strong>chiffrement TLS</strong> pour sécuriser les échanges. Même si un attaquant intercepte les données, il ne pourra pas <strong>lire la clé API</strong> car elle est chiffrée et illisible sans la clé de déchiffrement.</p>
+<p><em>Non exigé mais acceptable : HTTPS authentifie aussi le serveur via un certificat, protégeant contre le phishing.</em></p>`
+    },
+    {
+      id:'B1-2', dossier:'B', numero:'B1.2', points:3, isCode:false,
+      title:'Pourquoi ne pas renvoyer la clé API à l\'assuré ?',
+      competence:'Confidentialité des données — Obligations légales',
+      question:`Expliquer pourquoi, malgré la protection de HTTPS, le système d'authentification <strong>ne renvoie pas à l'assuré</strong> la clé API de la société partenaire gérant son contrat.`,
+      contexte:`<p>Les assurés utilisent un <strong>jeton temporaire</strong> pour accéder à leurs données. La clé API permanente appartient à la société partenaire. Pourquoi ne pas simplement la transmettre à l'assuré pour simplifier les échanges ?</p>`,
+      docCode: null,
+      aide:`<p>💡 Que permettrait à un assuré de faire avec la clé API de son partenaire ? À quels contrats donnerait-elle accès ?</p>`,
+      correction:`<p>Fournir la clé API à un assuré lui donnerait accès à <strong>l'ensemble des contrats gérés par la société partenaire</strong>, et non uniquement à son propre contrat.</p>
+<p>C'est un risque majeur de violation des données personnelles des autres assurés.</p>`
+    },
+    {
+      id:'B1-3', dossier:'B', numero:'B1.3', points:4, isCode:false,
+      title:'Les jetons donnent-ils accès à des données personnelles ?',
+      competence:'Protéger les données personnelles — Recenser les traitements',
+      question:`Expliquer si les jetons stockés dans la base de données donnent <strong>accès à des informations à caractère personnel</strong>.`,
+      contexte:`<p>Les jetons sont stockés dans la table Jeton :</p>
+<p style="font-family:monospace;font-size:13px;background:var(--gray-100);padding:8px;border-radius:6px;margin-top:8px;">Jeton(<u>id</u>, valeur, <strong>idContrat</strong>, idPartenaire, dateHeureDebut, dateHeureLimite)</p>
+<p style="margin-top:8px;">Contrat est lié à Assuré (idAssure → nom, prénom, adresse, n° immatriculation…)</p>`,
+      docCode: null,
+      aide:`<p>💡 Répondez clairement OUI ou NON, puis justifiez en suivant les liens entre tables :</p>
+<p><strong>Jeton → (idContrat) → Contrat → (idAssure) → Assuré → données personnelles</strong></p>`,
+      correction:`<p><strong>Oui</strong>, les jetons donnent accès à des informations à caractère personnel.</p>
+<p>La valeur du jeton est associée à un <code>idContrat</code>, lui-même lié à un assuré dont les <strong>données personnelles</strong> (nom, prénom, adresse, n° de plaque…) sont stockées dans la table Assuré.</p>
+<p><em>Également accepté : le numéro d'immatriculation stocké dans Contrat est lui-même une donnée à caractère personnel.</em></p>
+<p><em>Niveaux : Oui + justification valable (4pts) | Oui sans justification ou justification erronée (2pts)</em></p>`
+    },
+    {
+      id:'B1-4', dossier:'B', numero:'B1.4', points:4, isCode:false,
+      title:'Bonne pratique : tokenEnregistrer vs tokenCharger',
+      competence:'Cybersécurité applicative — Conformité à un référentiel de sécurité',
+      question:`Identifier en l'expliquant la <strong>bonne pratique de sécurité</strong> implémentée par la méthode <em>tokenEnregistrer</em> mais <em>non respectée</em> par la méthode <em>tokenCharger</em>.`,
+      contexte:`<p>Extrait du Document B7 — Classe <code>DAO.class.php</code> :</p>`,
+      docCode:`// tokenEnregistrer — bonne pratique implémentée
+public function tokenEnregistrer($idContrat, $idPartenaire, $duree) {
+    $token     = bin2hex(random_bytes(32));
+    $dateDebut = date('Y-m-d H:i:s');
+    $dateFin   = date('Y-m-d H:i:s', strtotime($dateDebut) + $duree);
+
+    $requete = "INSERT INTO Jeton (valeur, idContrat, idPartenaire,
+                dateHeureDebut, dateHeureLimite)
+                VALUES (:token, :idContrat, :idPartenaire, :debut, :fin)";
+    $stmt = $this->connexion->prepare($requete);     // requête préparée
+    $stmt->bindParam(':token',      $token);
+    $stmt->bindParam(':idContrat',  $idContrat);
+    $stmt->bindParam(':idPartenaire', $idPartenaire);
+    $stmt->bindParam(':debut',      $dateDebut);
+    $stmt->bindParam(':fin',        $dateFin);
+    $stmt->execute();
+    return $token;
+}
+
+// tokenCharger — bonne pratique NON respectée
+public function tokenCharger($token) {
+    // Concaténation directe du paramètre $token dans la requête !
+    $requete = "SELECT * FROM Jeton WHERE valeur='" . $token . "'";
+    $result  = $this->connexion->query($requete);
+    return $result->fetch(PDO::FETCH_ASSOC);
+}`,
+      aide:`<p>💡 Comparez comment la requête SQL est construite dans chaque méthode :</p>
+<ul>
+<li><code>tokenEnregistrer</code> : <code>prepare()</code> + <code>bindParam()</code></li>
+<li><code>tokenCharger</code> : concaténation directe de <code>$token</code> dans la chaîne SQL</li>
+</ul>
+<p>Quel type d'attaque la première approche prévient-elle ?</p>`,
+      correction:`<p><code>tokenEnregistrer</code> utilise une <strong>requête préparée paramétrée</strong> (<code>prepare()</code> + <code>bindParam()</code>). Cette pratique protège contre les <strong>injections SQL</strong> : les paramètres sont séparés de la requête et échappés automatiquement.</p>
+<p><code>tokenCharger</code> construit la requête par <strong>concaténation directe</strong> de <code>$token</code> sans validation, rendant la méthode vulnérable à une attaque par injection SQL : un attaquant pourrait injecter du code SQL dans le jeton.</p>
+<p><em>Niveaux : Identification + explication des deux pratiques et conséquences (4pts) | Identification peu expliquée (2pts) | Identification sans explication (1pt)</em></p>`
+    },
+    {
+      id:'B1-5a', dossier:'B', numero:'B1.5a', points:2, isCode:false,
+      title:'Justifier le contrôle de durée de validité du jeton',
+      competence:'Cybersécurité applicative — Conformité à un référentiel de sécurité',
+      question:`Justifier le <strong>contrôle de durée de validité</strong> d'un jeton d'authentification.`,
+      contexte:`<p>Un jeton est valide 10 minutes (600 secondes). Sa durée est vérifiée à chaque utilisation.</p>`,
+      docCode: null,
+      aide:`<p>💡 Imaginez qu'un attaquant réussit à voler un jeton. Que se passe-t-il si le jeton est valide indéfiniment ? Et si sa durée est limitée ?</p>`,
+      correction:`<p>Un jeton doit avoir une durée de validité limitée <strong>pour réduire la fenêtre d'exploitation en cas de vol ou d'interception du jeton</strong>.</p>
+<p>Si un attaquant récupère un jeton, il ne peut l'utiliser que pendant une courte période, limitant ainsi l'impact de l'attaque.</p>`
+    },
+    {
+      id:'B1-5b', dossier:'B', numero:'B1.5b', points:5, isCode:false,
+      title:'Instructions calculant la limite de validité',
+      competence:'Cybersécurité applicative — Conformité à un référentiel de sécurité',
+      question:`Identifier les <strong>instructions de la classe DAO</strong> qui calculent la limite de validité (date/heure) ainsi que la <strong>table et le champ</strong> qui stockent cette valeur en base de données.`,
+      contexte:`<p>Se référer au code de <code>tokenEnregistrer</code> (Document B7, question B1.4).</p>`,
+      docCode: null,
+      aide:`<p>💡 Dans <code>tokenEnregistrer</code>, cherchez :</p>
+<ul>
+<li>La variable qui stocke la date/heure limite (cherchez <code>$dateFin</code> ou <code>$dateHeureFinBdd</code>)</li>
+<li>Le calcul qui l'initialise (<code>date(..., strtotime(...) + $duree)</code>)</li>
+<li>Dans la requête INSERT, quel champ de quelle table reçoit cette valeur ?</li>
+</ul>`,
+      correction:`<p>La date/heure limite est stockée dans la variable <code>$dateFin</code> (nommée <code>$dateHeureFinBdd</code> dans le document) et calculée par :</p>
+<p style="font-family:monospace;font-size:13px;background:var(--gray-100);padding:8px;border-radius:6px;"><code>$dateFin = date('Y-m-d H:i:s', strtotime($dateDebut) + $duree);</code></p>
+<p>En base de données, cette valeur est stockée dans le champ <strong><code>dateHeureLimite</code></strong> de la table <strong>Jeton</strong>.</p>
+<p><em>-1 par élément oublié : variable, calcul, champ, table.</em></p>`
+    },
+    {
+      id:'B2-1', dossier:'B', numero:'B2.1', points:4, isCode:false,
+      title:'Accès illicite aux contrats et contre-mesure',
+      competence:'Cybersécurité applicative — Analyser les incidents de sécurité et proposer des contre-mesures',
+      question:`Vérifier si le code existant permet d'accéder de façon <strong>illégitime</strong> aux contrats. Si oui, expliquer ce qu'il faudrait faire pour l'éviter (sans coder).`,
+      contexte:`<p>Événement redouté : une société partenaire incrémente le numéro de contrat dans la requête pour accéder à des contrats qui ne lui appartiennent pas.</p>
+<p>Le fichier journal (Document B10) montre des requêtes successives depuis l'IP <code>192.0.2.3</code> avec des <code>idContrat</code> croissants.</p>`,
+      docCode:`// Document B7 — cleAPIVerifierValidite
+public function cleAPIVerifierValidite($cleAPI) {
+    $requete = "SELECT * FROM Partenaire WHERE cleAPI = :cleAPI";
+    $stmt = $this->connexion->prepare($requete);
+    $stmt->bindParam(':cleAPI', $cleAPI);
+    $stmt->execute();
+    return $stmt->rowCount() > 0; // Vérifie seulement l'existence de la clé !
+}
+
+// Document B6 — Code appelant (extrait)
+$idContrat = $_GET['idContrat']; // N° de contrat passé en paramètre URL
+$cleAPI    = $_GET['cleAPI'];
+
+if ($dao->cleAPIVerifierValidite($cleAPI)) {
+    // Accès autorisé : la clé API existe, mais appartient-elle à ce contrat ?
+    $contrat = $dao->chargerContrat($idContrat);
+}`,
+      aide:`<p>💡 La fonction <code>cleAPIVerifierValidite</code> vérifie-t-elle que le contrat demandé <em>appartient bien</em> au partenaire possédant cette clé API ?</p>
+<p>Que faudrait-il vérifier en plus ?</p>`,
+      correction:`<p><strong>Oui</strong>, le code existant permet un accès illégitime.</p>
+<p>La fonction <code>cleAPIVerifierValidite($cleAPI)</code> vérifie uniquement que la clé API <strong>existe</strong>, mais ne vérifie pas que le contrat demandé est bien associé au partenaire qui possède cette clé.</p>
+<p>Pour éviter cela, il faudrait <strong>passer l'identifiant du contrat en paramètre</strong> et vérifier dans la base que la clé API correspond bien au partenaire associé à ce contrat spécifique.</p>
+<p><em>Niveaux : Identification du problème (2pts) + solution correcte (2pts) | Solution incomplète (-1)</em></p>`
+    },
+    {
+      id:'B2-2', dossier:'B', numero:'B2.2', points:2, isCode:false,
+      title:'Invalider une IP anormale au niveau réseau',
+      competence:'Sécuriser les équipements — Gérer les accès et les privilèges',
+      question:`Donner un moyen pour <strong>invalider, au niveau d'un réseau</strong>, une adresse IP externe ayant un comportement anormal.`,
+      contexte:`<p>Le fichier journal montre des tentatives répétées depuis l'IP <code>192.0.2.3</code> avec des numéros de contrat croissants — comportement clairement automatisé et malveillant.</p>`,
+      docCode: null,
+      aide:`<p>💡 Pensez aux équipements réseau capables de filtrer ou bloquer des adresses IP :</p>
+<p>Pare-feu, liste noire (blacklist), outil automatique de bannissement…</p>
+<p>Un outil Linux connu : <em>fail2ban</em></p>`,
+      correction:`<p>On peut configurer un <strong>pare-feu</strong> (ou un script automatique) pour inscrire une adresse IP dans une <strong>liste noire</strong> dès qu'un comportement anormal est détecté.</p>
+<p><em>Non exigé mais acceptable : fail2ban analyse les fichiers journaux et modifie automatiquement les règles du pare-feu pour bannir les adresses IP suspectes.</em></p>`
+    },
+    {
+      id:'B2-3', dossier:'B', numero:'B2.3', points:4, isCode:false,
+      title:'Obligations RGPD suite à une violation de données',
+      competence:'Protéger les données personnelles — Appliquer la réglementation RGPD',
+      question:`Identifier les <strong>obligations que Tecassur doit respecter</strong>, dans le cadre du RGPD, suite à une violation des données personnelles associées aux contrats.`,
+      contexte:`<p>Malgré les mesures mises en place, un incident de sécurité entraîne une violation des données personnelles des assurés de Kirassur.</p>`,
+      docCode: null,
+      aide:`<p>💡 Le RGPD (Art. 33 et 34) impose plusieurs obligations en cas de violation de données :</p>
+<ul>
+<li>Documentation <strong>interne</strong></li>
+<li>Notification à l'autorité de contrôle (<strong>CNIL</strong> en France) sous 72h si risque</li>
+<li>Information des personnes concernées si le risque est <strong>élevé</strong></li>
+</ul>`,
+      correction:`<p>Tecassur est <strong>responsable de traitement</strong> et doit :</p>
+<ul>
+<li><strong>Documenter en interne</strong> la violation de données personnelles (registre des violations)</li>
+<li><strong>Notifier la CNIL</strong> dans les 72 heures si la violation présente un risque pour les droits et libertés des personnes</li>
+<li><strong>Informer les personnes concernées</strong> (assurés) si le risque pour leurs droits est élevé</li>
+</ul>`
+    },
+
+    /* ── DOSSIER C ──────────────────────────────────── */
+    {
+      id:'C1-1a', dossier:'C', numero:'C1.1a', points:6, isCode:true,
+      title:'Compléter la méthode logAction de ActionManager',
+      competence:'Garantir la confidentialité et l\'intégrité — Collecte et conservation des preuves numériques',
+      question:`Compléter le code de la méthode <strong>logAction</strong> de la classe ActionManager pour journaliser une action sensible.`,
+      contexte:`<p>Format du fichier <code>actionsAAAAMMJJ0000.log</code> (Document C5) :</p>
+<p style="font-family:monospace;font-size:13px;background:var(--gray-100);padding:8px;border-radius:6px;">2024-01-15 14:32:10 - 192.168.1.5 - jdupont - Modifier coordonnées bancaires</p>
+<p style="margin-top:8px;">4 champs séparés par <code> - </code> : horodatage · IP client · login · libellé action</p>`,
+      docCode:`// Document C2 — Méthode logSQL (modèle)
+class Manager {
+    private MakeLog $fichierLogSQL;
+
+    public function logSQL(string $requete) {
+        $horodatage = date('Y-m-d H:i:s', $_SERVER['REQUEST_TIME']);
+        $this->fichierLogSQL->ajouterLog($horodatage . " " . $requete);
+    }
+}
+
+// Document C4 — ActionManager : À COMPLÉTER
+class ActionManager extends Manager {
+    private MakeLog $fichierLogActions; // fichier de log des actions sensibles
+
+    // $_SERVER['REMOTE_ADDR'] → adresse IP du client
+    // $_SERVER['REQUEST_TIME'] → timestamp Unix de la requête
+    // $uneAction->getLibelle() → libellé de l'action
+
+    public function logAction(string $loginUtil, Action $uneAction) {
+        // CODE À COMPLÉTER
+    }
+}`,
+      aide:`<p>💡 Inspirez-vous de la méthode <code>logSQL</code>. Différences :</p>
+<ul>
+<li>Utiliser <strong><code>fichierLogActions</code></strong> (pas <code>fichierLogSQL</code>)</li>
+<li>Récupérer l'IP avec <strong><code>$_SERVER['REMOTE_ADDR']</code></strong></li>
+<li>4ème champ : libellé de l'action via <strong><code>$uneAction->getLibelle()</code></strong></li>
+<li>Format : <code>horodatage . " - " . ip . " - " . login . " - " . libelle</code></li>
+</ul>`,
+      correction:`<pre class="codeblock">public function logAction(string $loginUtil, Action $uneAction) {
+    $horodatage      = date('Y-m-d H:i:s', $_SERVER['REQUEST_TIME']);
+    $infoConnexion   = $_SERVER['REMOTE_ADDR'];
+    $this->fichierLogActions->ajouterLog(
+        $horodatage    . " - "
+        . $infoConnexion . " - "
+        . $loginUtil     . " - "
+        . $uneAction->getLibelle()
+    );
+}</pre>
+<p><em>Points de vigilance : utiliser fichierLogActions (pas fichierLogSQL), récupérer l'IP client avec REMOTE_ADDR, appeler getLibelle() sur l'objet action. -1 par erreur.</em></p>`
+    },
+    {
+      id:'C1-1b', dossier:'C', numero:'C1.1b', points:8, isCode:true,
+      title:'Compléter enregistrerActionSensible du contrôleur',
+      competence:'Garantir la confidentialité et l\'intégrité — Collecte et conservation des preuves numériques',
+      question:`Compléter le code de la méthode <strong>enregistrerActionSensible</strong> du contrôleur pour journaliser une action <em>si elle est sensible</em>.`,
+      contexte:`<p>La méthode doit (uniquement si l'action est sensible) :</p>
+<ol>
+<li>Récupérer le login de l'utilisateur connecté (ou <code>"non connecté"</code>)</li>
+<li>Appeler <code>logAction()</code> de l'ActionManager</li>
+</ol>`,
+      docCode:`// Document C6 — Méthode du contrôleur (à compléter)
+function enregistrerActionSensible(Action $uneAction) {
+    $connexionManager    = new ConnexionManager();
+    $utilisateurConnecte = $connexionManager->getUtilisateurConnecte();
+    // getUtilisateurConnecte() → objet utilisateur connecté, null sinon
+
+    $actionManager = new ActionManager();
+
+    // CODE À COMPLÉTER :
+    // - Vérifier si l'action est sensible avec isSensible()
+    // - Si sensible :
+    //     · Si utilisateur connecté → login via getLogin()
+    //     · Sinon → login = "non connecté"
+    //     · Appeler $actionManager->logAction(login, action)
+}`,
+      aide:`<p>💡 Structure attendue :</p>
+<pre style="background:var(--gray-100);padding:10px;border-radius:6px;font-size:13px;font-family:monospace;">if ($uneAction->isSensible()) {
+    $loginUtilisateur = "non connecté";
+    if ($utilisateurConnecte) {
+        $loginUtilisateur = $utilisateurConnecte->getLogin();
+    }
+    $actionManager->logAction($loginUtilisateur, $uneAction);
+}</pre>`,
+      correction:`<pre class="codeblock">function enregistrerActionSensible(Action $uneAction) {
+    $connexionManager    = new ConnexionManager();
+    $utilisateurConnecte = $connexionManager->getUtilisateurConnecte();
+
+    $actionManager = new ActionManager();
+
+    if ($uneAction->isSensible()) {
+        $loginUtilisateur = "non connecté";
+        if ($utilisateurConnecte) {
+            $loginUtilisateur = $utilisateurConnecte->getLogin();
+        }
+        $actionManager->logAction($loginUtilisateur, $uneAction);
+    }
+}</pre>
+<p><em>Points clés évalués : test isSensible() (2pts), valeur par défaut "non connecté" (2pts), test utilisateur connecté (1pt), récupération du login (1pt), appel logAction() avec bons paramètres (2pts).</em></p>`
+    },
+    {
+      id:'C2-1', dossier:'C', numero:'C2.1', points:11, isCode:false,
+      title:'Finaliser la schématisation des données',
+      competence:'Cybersécurité applicative — Prévenir les attaques',
+      question:`Finaliser, dans le formalisme de votre choix (MCD ou diagramme de classes UML), la <strong>schématisation des données</strong> pour intégrer l'ensemble des évolutions décrites.`,
+      contexte:`<p>Évolutions à modéliser :</p>
+<ul>
+<li><strong>Superviser (1pt)</strong> : les responsables supervisent les alertes</li>
+<li><strong>Gestion des profils (2pts)</strong> : entité Profil regroupant plusieurs actions autorisées, attribué à des utilisateurs sur une période (dateDebut, dateFin)</li>
+<li><strong>Complétion Action sensible (2pts)</strong> : ajouter <em>intervalleJours</em> et <em>nbMaxAppels</em> à l'entité Action</li>
+<li><strong>Alerte (5pts)</strong> : entité avec id, horodatage, état (nouvelle/affectée/résolue/classée), liée à Utilisateur, Action sensible et Responsable</li>
+</ul>`,
+      docCode: null,
+      aide:`<p>💡 Pour chaque bloc :</p>
+<ul>
+<li><strong>Profil</strong> : id, libellé → associé à plusieurs Actions (MN)</li>
+<li><strong>Attribution profil</strong> : Utilisateur + Profil + dateDebut + dateFin</li>
+<li><strong>Action sensible</strong> : ajouter attributs <code>intervalleJours</code> et <code>nbMaxAppels</code></li>
+<li><strong>Alerte</strong> : id, horodatage, état → lien vers Utilisateur + ActionSensible + Responsable</li>
+<li>L'état peut être directement dans Alerte (string/enum) ou via une entité EtatAlerte</li>
+</ul>
+<p>Proposez votre schéma en décrivant les entités, attributs et associations.</p>`,
+      correction:`<p>Les 4 blocs attendus :</p>
+<p><strong>1. Superviser (1pt)</strong> — Association entre Responsable et Alerte (un responsable supervise plusieurs alertes)</p>
+<p><strong>2. Gestion des profils (2pts)</strong> — Entité <code>Profil</code> (id, libellé) + association avec <code>Action</code> (un profil regroupe plusieurs actions) + attribution d'un profil à un Utilisateur avec dateDebut et dateFin</p>
+<p><strong>3. Complétion Action sensible (2pts)</strong> — Ajout des attributs <code>intervalleJours</code> et <code>nbMaxAppels</code> à l'entité Action (ou une sous-entité ActionSensible)</p>
+<p><strong>4. Alerte (5pts)</strong> — Entité <code>Alerte</code> avec : id, horodatage, état (nouvelle/affectée/résolue/classée) + liens vers Utilisateur (l'auteur de l'action), ActionSensible et Responsable</p>
+<p><em>-1pt si lien Action seul (sans mention de sensible) | L'état peut être directement dans Alerte ou via une entité EtatAlerte</em></p>`
+    }
+  ]
+};
+
+/* ════════════════════════════════════════════════════════
+   ÉTAT DE L'APPLICATION
+   ════════════════════════════════════════════════════════ */
+const state = {
+  currentIdx: -1,  // -1 = welcome
+  answers: {},     // { questionId: string }
+  evalResults: {}, // { questionId: { score, maxScore, ... } }
+  editMode: false,
+  totalEarned: 0,
+};
+
+function getApiKey() { return sessionStorage.getItem('kirassur_api_key') || ''; }
+function getModel()  { return sessionStorage.getItem('kirassur_model') || 'claude-sonnet-4-20250514'; }
+
+// ── Load saved data ──────────────────────────────────────
+function loadSavedData() {
+  try {
+    const saved = localStorage.getItem('kirassur_answers');
+    if (saved) Object.assign(state.answers, JSON.parse(saved));
+    const savedEval = localStorage.getItem('kirassur_evals');
+    if (savedEval) Object.assign(state.evalResults, JSON.parse(savedEval));
+    const savedCorr = localStorage.getItem('kirassur_corrections');
+    if (savedCorr) {
+      const corr = JSON.parse(savedCorr);
+      EXAM.questions.forEach(q => { if (corr[q.id]) { q.correction = corr[q.id]; if (corr[q.id+'_aide']) q.aide = corr[q.id+'_aide']; } });
+    }
+    recalcTotalScore();
+  } catch(e) {}
+}
+
+function saveAnswers() {
+  try { localStorage.setItem('kirassur_answers', JSON.stringify(state.answers)); } catch(e) {}
+}
+
+function saveEvals() {
+  try { localStorage.setItem('kirassur_evals', JSON.stringify(state.evalResults)); } catch(e) {}
+}
+
+function saveCorrections() {
+  const corr = {};
+  EXAM.questions.forEach(q => { corr[q.id] = q.correction; corr[q.id+'_aide'] = q.aide; });
+  try { localStorage.setItem('kirassur_corrections', JSON.stringify(corr)); } catch(e) {}
+}
+
+/* ════════════════════════════════════════════════════════
+   SIDEBAR
+   ════════════════════════════════════════════════════════ */
+function buildSidebar() {
+  const container = document.getElementById('nav-scroll');
+  const dossiers = ['A','B','C'];
+  const meta = { A:{label:'Dossier A',sub:'Évènements redoutés',pts:20}, B:{label:'Dossier B',sub:'Ouverture SI',pts:35}, C:{label:'Dossier C',sub:'Journalisation',pts:25} };
+
+  let html = '';
+  dossiers.forEach(d => {
+    const qs = EXAM.questions.filter(q => q.dossier === d);
+    html += `<div class="dossier-${d}">`;
+    html += `<div class="nav-group-label"><span class="dot"></span>${meta[d].label} <span class="pts">— ${meta[d].pts} pts</span></div>`;
+    qs.forEach((q, i) => {
+      const globalIdx = EXAM.questions.indexOf(q);
+      const hasAnswer = state.answers[q.id] && state.answers[q.id].trim().length > 0;
+      const hasEval   = !!state.evalResults[q.id];
+      const statusClass = hasEval ? 'evaluated' : (hasAnswer ? 'answered' : '');
+      html += `<div class="nav-item" id="nav-${q.id}" onclick="goToQuestion(${globalIdx})">
+        <span class="qn">${q.numero}</span>
+        <span class="qt">${q.title}</span>
+        <span class="qs ${statusClass}"></span>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  container.innerHTML = html;
+}
+
+function updateSidebar() {
+  EXAM.questions.forEach((q, idx) => {
+    const item = document.getElementById(`nav-${q.id}`);
+    if (!item) return;
+    const hasAnswer = state.answers[q.id] && state.answers[q.id].trim().length > 0;
+    const hasEval   = !!state.evalResults[q.id];
+    const dot = item.querySelector('.qs');
+    dot.className = 'qs ' + (hasEval ? 'evaluated' : (hasAnswer ? 'answered' : ''));
+    item.classList.toggle('active', idx === state.currentIdx);
+  });
+
+  const answered = EXAM.questions.filter(q => state.answers[q.id] && state.answers[q.id].trim()).length;
+  const total = EXAM.questions.length;
+  document.getElementById('prog-bar').style.width = `${Math.round(answered/total*100)}%`;
+  document.getElementById('prog-txt').textContent  = `${answered} / ${total} questions`;
+  recalcTotalScore();
+}
+
+function recalcTotalScore() {
+  let earned = 0;
+  Object.values(state.evalResults).forEach(r => { earned += (r.score || 0); });
+  state.totalEarned = earned;
+  document.getElementById('total-score').textContent = `${earned.toFixed(1)} / ${EXAM.totalPoints}`;
+}
+
+/* ════════════════════════════════════════════════════════
+   NAVIGATION
+   ════════════════════════════════════════════════════════ */
+function goToQuestion(idx) {
+  saveCurrentAnswer();
+  state.currentIdx = idx;
+  renderQuestion(idx);
+  updateSidebar();
+}
+
+function navigate(dir) {
+  const next = state.currentIdx + dir;
+  if (next < 0) { saveCurrentAnswer(); state.currentIdx = -1; renderWelcome(); updateSidebar(); return; }
+  if (next >= EXAM.questions.length) return;
+  goToQuestion(next);
+}
+
+function saveCurrentAnswer() {
+  if (state.currentIdx < 0) return;
+  const ta = document.getElementById('answer-ta');
+  if (ta) {
+    const q = EXAM.questions[state.currentIdx];
+    state.answers[q.id] = ta.value;
+    saveAnswers();
+  }
+}
+
+/* ════════════════════════════════════════════════════════
+   RENDER WELCOME
+   ════════════════════════════════════════════════════════ */
+function renderWelcome() {
+  const dossierMeta = [
+    { id:'A', label:'Dossier A', pts:20, color:'#3b82f6', bg:'#dbeafe', sub:'Évènements redoutés' },
+    { id:'B', label:'Dossier B', pts:35, color:'#7c3aed', bg:'#ede9fe', sub:'Ouverture SI' },
+    { id:'C', label:'Dossier C', pts:25, color:'#059669', bg:'#d1fae5', sub:'Journalisation' },
+  ];
+  const area = document.getElementById('content-area');
+  area.innerHTML = `
+  <div class="welcome">
+    <div class="welcome-icon">🔐</div>
+    <h2>Cas Kirassur — Autoévaluation</h2>
+    <p>BTS SIO option SLAM · U7 Cybersécurité des services informatiques · Session 2025<br>
+    Cliquez sur une question dans la barre de gauche ou choisissez un dossier.</p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="sv">16</div><div class="sl">questions</div></div>
+      <div class="stat-box"><div class="sv">80</div><div class="sl">points</div></div>
+      <div class="stat-box"><div class="sv">3</div><div class="sl">dossiers</div></div>
+    </div>
+    <div class="dossier-pills">
+      ${dossierMeta.map(d => {
+        const firstQ = EXAM.questions.findIndex(q => q.dossier === d.id);
+        return `<div class="dpill" style="background:${d.bg};color:${d.color};" onclick="goToQuestion(${firstQ})">
+          ${d.label} · ${d.pts} pts · <em>${d.sub}</em>
+        </div>`;
+      }).join('')}
+    </div>
+    <p style="margin-top:24px; font-size:13px; color:var(--gray-400);">
+      💡 Configurez votre clé API Anthropic (bouton <strong>🔑 Clé API</strong>) pour activer l'évaluation par IA.
+    </p>
+  </div>`;
+  document.getElementById('breadcrumb').innerHTML = 'Cas Kirassur — <strong>Accueil</strong>';
+  document.getElementById('nav-info').textContent = '';
+  document.getElementById('btn-prev').disabled = true;
+  document.getElementById('btn-next').disabled = false;
+  document.getElementById('btn-next').textContent = 'Commencer →';
+}
+
+/* ════════════════════════════════════════════════════════
+   RENDER QUESTION
+   ════════════════════════════════════════════════════════ */
+function renderQuestion(idx) {
+  const q = EXAM.questions[idx];
+  const area = document.getElementById('content-area');
+
+  const dossierColors = { A:'#3b82f6', B:'#7c3aed', C:'#059669' };
+  const savedAnswer = state.answers[q.id] || '';
+  const evalResult  = state.evalResults[q.id];
+
+  // Build doc code section
+  const docSection = q.docCode ? `
+  <div class="collap">
+    <div class="collap-hd ctx-hd" onclick="toggleCollap(this)">
+      <span>📄 Documents de référence</span>
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2L8 6L4 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="collap-bd">
+      <pre class="codeblock">${escHtml(q.docCode)}</pre>
+    </div>
+  </div>` : '';
+
+  const contexteSection = q.contexte ? `
+  <div class="collap" style="margin-bottom:12px;">
+    <div class="collap-hd ctx-hd open" onclick="toggleCollap(this)">
+      <span>📋 Contexte & mise en situation</span>
+      <svg class="open" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2L8 6L4 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="collap-bd open">${q.contexte}${q.docCode ? `<pre class="codeblock" style="margin-top:12px;">${escHtml(q.docCode)}</pre>` : ''}</div>
+  </div>` : docSection;
+
+  // Eval result HTML
+  let evalHTML = '';
+  if (evalResult) {
+    const niv = evalResult.niveauMaitrise || '';
+    const nivClass = niv.includes('Excellente') ? 'niv-excellent' : niv.includes('Bonne') ? 'niv-bon' : niv.includes('partielle') ? 'niv-partiel' : 'niv-non';
+    const pos = (evalResult.pointsPositifs || []).map(p => `<li>${p}</li>`).join('');
+    const neg = (evalResult.pointsAmeliorer || []).map(p => `<li>${p}</li>`).join('');
+    evalHTML = `
+    <div class="eval-panel" id="eval-panel">
+      <div class="eval-head">
+        <span class="eval-head-title">🤖 Évaluation IA</span>
+        <span class="eval-score">${evalResult.score}<sup> / ${evalResult.maxScore}</sup></span>
+      </div>
+      <div class="eval-body">
+        <span class="niveau-badge ${nivClass}">${niv || 'Évalué'}</span>
+        ${pos ? `<div class="eval-sec-title">Points positifs</div><ul class="eval-list pos">${pos}</ul>` : ''}
+        ${neg ? `<div class="eval-sec-title">Points à améliorer</div><ul class="eval-list neg">${neg}</ul>` : ''}
+        ${evalResult.commentaireGeneral ? `<div class="eval-comment">${evalResult.commentaireGeneral}</div>` : ''}
+        ${evalResult.conseil ? `<div class="eval-conseil">💡 ${evalResult.conseil}</div>` : ''}
+      </div>
+    </div>`;
+  }
+
+  area.innerHTML = `
+  <div class="q-card">
+    <div class="q-card-head">
+      <div class="q-badge" style="background:${dossierColors[q.dossier]}1a;color:${dossierColors[q.dossier]};">${q.numero}</div>
+      <div class="q-info">
+        <div class="q-title">${q.title}</div>
+        <div class="q-comp">${q.competence}</div>
+      </div>
+      <div class="q-pts-badge">${q.points} pt${q.points>1?'s':''}</div>
+    </div>
+    <div class="q-body">
+      <div class="q-text">${q.question}</div>
+
+      ${contexteSection}
+
+      <!-- AIDE -->
+      <div class="collap">
+        <div class="collap-hd aide-hd" onclick="toggleCollap(this)">
+          <span>💡 Aide (cliquez pour afficher)</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2L8 6L4 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="collap-bd" id="aide-content">
+          <div class="editable-field" data-field="aide" data-qid="${q.id}">${q.aide}</div>
+        </div>
+      </div>
+
+      <!-- RÉPONSE -->
+      <div class="ans-section">
+        <div class="ans-label">
+          <span>Votre réponse</span>
+          <span class="char-count" id="char-count">0 caractères</span>
+        </div>
+        <textarea
+          id="answer-ta"
+          class="ans-ta${q.isCode ? ' code-mode' : ''}"
+          placeholder="${q.isCode ? 'Écrivez votre code ici…' : 'Rédigez votre réponse ici…'}"
+          oninput="onAnswerInput(this)"
+          >${escHtml(savedAnswer)}</textarea>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="actions">
+        <button class="btn btn-ai" id="btn-eval" onclick="evaluateWithAI('${q.id}')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Évaluer par IA
+        </button>
+        <button class="btn btn-gold" id="btn-corr" onclick="toggleCorr('${q.id}')">
+          ✅ Voir la correction
+        </button>
+        <button class="btn btn-ghost btn-sm" onclick="resetAnswer('${q.id}')">🗑 Effacer</button>
+        ${evalResult ? `<button class="btn btn-ghost btn-sm" onclick="clearEval('${q.id}')">↩ Réévaluer</button>` : ''}
+      </div>
+
+      ${evalHTML}
+
+      <!-- CORRECTION -->
+      <div class="collap" id="corr-collap-${q.id}" style="margin-top:12px; display:none;">
+        <div class="collap-hd corr-hd open" onclick="toggleCollap(this)">
+          <span>✅ Correction</span>
+          <svg class="open" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4 2L8 6L4 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="collap-bd corr-body open">
+          <div class="editable-field" data-field="correction" data-qid="${q.id}">${q.correction}</div>
+          ${state.editMode ? `<div style="margin-top:10px;"><button class="btn btn-gold btn-sm" onclick="saveEditedField('${q.id}')">💾 Sauvegarder les modifications</button></div>` : ''}
+        </div>
+      </div>
+
+    </div>
+  </div>`;
+
+  // Update char count
+  const ta = document.getElementById('answer-ta');
+  if (ta) updateCharCount(ta);
+
+  // Update nav
+  document.getElementById('breadcrumb').innerHTML = `Dossier ${q.dossier} — <strong>${q.numero} · ${q.title}</strong>`;
+  document.getElementById('nav-info').textContent = `Question ${idx+1} / ${EXAM.questions.length}`;
+  document.getElementById('btn-prev').disabled = false;
+  document.getElementById('btn-next').disabled = idx >= EXAM.questions.length - 1;
+  document.getElementById('btn-next').textContent = 'Suivant →';
+
+  // Apply edit mode
+  if (state.editMode) applyEditMode();
+
+  // Scroll to top
+  area.scrollTop = 0;
+}
+
+/* ════════════════════════════════════════════════════════
+   UI HELPERS
+   ════════════════════════════════════════════════════════ */
+function escHtml(str) {
+  if (!str) return '';
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function toggleCollap(hd) {
+  hd.classList.toggle('open');
+  const bd = hd.nextElementSibling;
+  bd.classList.toggle('open');
+}
+
+function onAnswerInput(ta) {
+  updateCharCount(ta);
+  const q = EXAM.questions[state.currentIdx];
+  if (q) {
+    state.answers[q.id] = ta.value;
+    saveAnswers();
+    updateSidebar();
+  }
+}
+
+function updateCharCount(ta) {
+  const cc = document.getElementById('char-count');
+  if (cc) cc.textContent = ta.value.length + ' caractères';
+}
+
+function toggleCorr(qid) {
+  const c = document.getElementById(`corr-collap-${qid}`);
+  if (c) c.style.display = c.style.display === 'none' ? 'block' : 'none';
+}
+
+function resetAnswer(qid) {
+  if (!confirm('Effacer votre réponse ?')) return;
+  state.answers[qid] = '';
+  saveAnswers();
+  const ta = document.getElementById('answer-ta');
+  if (ta) { ta.value = ''; updateCharCount(ta); }
+  updateSidebar();
+}
+
+function clearEval(qid) {
+  delete state.evalResults[qid];
+  saveEvals();
+  if (state.currentIdx >= 0) renderQuestion(state.currentIdx);
+  updateSidebar();
+}
+
+/* ════════════════════════════════════════════════════════
+   AI EVALUATION
+   ════════════════════════════════════════════════════════ */
+async function evaluateWithAI(qid) {
+  const apiKey = getApiKey();
+  if (!apiKey) { openApiModal(); return; }
+
+  const q = EXAM.questions.find(q => q.id === qid);
+  const ta = document.getElementById('answer-ta');
+  const answer = ta ? ta.value.trim() : (state.answers[qid] || '').trim();
+
+  if (!answer) { alert('Veuillez saisir une réponse avant de l\'évaluer.'); return; }
+
+  const btn = document.getElementById('btn-eval');
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Évaluation en cours…'; }
+
+  const sysPrompt = `Tu es un correcteur expert en BTS SIO option SLAM, spécialisé en cybersécurité des services informatiques.
+Tu évalues la réponse d'un étudiant à une question d'examen. 
+Sois pédagogue, bienveillant, mais précis et objectif. 
+Réponds UNIQUEMENT en JSON valide, sans markdown ni backticks.`;
+
+  const userPrompt = `Question (${q.points} points) : ${q.question.replace(/<[^>]*>/g, '')}
+
+Correction attendue :
+${q.correction.replace(/<[^>]*>/g, '')}
+
+Réponse de l'étudiant :
+${answer}
+
+Évalue cette réponse et retourne ce JSON :
+{
+  "score": <nombre entre 0 et ${q.points}, peut être décimal>,
+  "maxScore": ${q.points},
+  "pourcentage": <arrondi entier>,
+  "niveauMaitrise": "<Excellente maîtrise|Bonne maîtrise|Maîtrise partielle|Non maîtrisé>",
+  "pointsPositifs": ["<élément correct>", ...],
+  "pointsAmeliorer": ["<élément manquant ou incorrect>", ...],
+  "commentaireGeneral": "<feedback général en 2-3 phrases>",
+  "conseil": "<un conseil concret et actionnable pour progresser>"
+}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-allow-browser': 'true'
+      },
+      body: JSON.stringify({
+        model: getModel(),
+        max_tokens: 1024,
+        system: sysPrompt,
+        messages: [{ role: 'user', content: userPrompt }]
+      })
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.error?.message || `Erreur HTTP ${res.status}`);
+    }
+
+    const data = await res.json();
+    const text = data.content.map(b => b.text || '').join('');
+    const clean = text.replace(/```json|```/g, '').trim();
+    const result = JSON.parse(clean);
+
+    state.evalResults[qid] = result;
+    saveEvals();
+    renderQuestion(state.currentIdx);
+    updateSidebar();
+
+    // Scroll to eval panel
+    setTimeout(() => {
+      const ep = document.getElementById('eval-panel');
+      if (ep) ep.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 100);
+
+  } catch (e) {
+    if (btn) { btn.disabled = false; btn.innerHTML = '⚠ Réessayer'; }
+    alert('Erreur lors de l\'évaluation IA :\n' + e.message + '\n\nVérifiez votre clé API dans les paramètres.');
+  }
+}
+
+/* ════════════════════════════════════════════════════════
+   API KEY MODAL
+   ════════════════════════════════════════════════════════ */
+function openApiModal() {
+  const k = getApiKey();
+  document.getElementById('api-key-input').value = k;
+  document.getElementById('model-input').value = getModel();
+  document.getElementById('api-modal').classList.add('open');
+}
+
+function saveApiKey() {
+  const k = document.getElementById('api-key-input').value.trim();
+  const m = document.getElementById('model-input').value.trim() || 'claude-sonnet-4-20250514';
+  sessionStorage.setItem('kirassur_api_key', k);
+  sessionStorage.setItem('kirassur_model', m);
+  updateApiStatus();
+  closeModal('api-modal');
+}
+
+function clearApiKey() {
+  sessionStorage.removeItem('kirassur_api_key');
+  document.getElementById('api-key-input').value = '';
+  updateApiStatus();
+  closeModal('api-modal');
+}
+
+function updateApiStatus() {
+  const k = getApiKey();
+  const dot = document.getElementById('api-dot');
+  const lbl = document.getElementById('api-label');
+  dot.className = 'api-dot' + (k ? ' on' : '');
+  lbl.textContent = k ? 'IA active' : 'IA non configurée';
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+/* ════════════════════════════════════════════════════════
+   EDIT MODE
+   ════════════════════════════════════════════════════════ */
+function toggleEditMode() {
+  state.editMode = !state.editMode;
+  document.getElementById('edit-banner').classList.toggle('show', state.editMode);
+  document.getElementById('btn-edit').classList.toggle('active-edit', state.editMode);
+  if (state.currentIdx >= 0) renderQuestion(state.currentIdx);
+}
+
+function applyEditMode() {
+  document.querySelectorAll('.editable-field').forEach(el => {
+    el.contentEditable = state.editMode ? 'true' : 'false';
+  });
+}
+
+function saveEditedField(qid) {
+  const q = EXAM.questions.find(q => q.id === qid);
+  if (!q) return;
+  document.querySelectorAll('.editable-field').forEach(el => {
+    const field = el.dataset.field;
+    const eid   = el.dataset.qid;
+    if (eid === qid) {
+      if (field === 'correction') q.correction = el.innerHTML;
+      if (field === 'aide')       q.aide       = el.innerHTML;
+    }
+  });
+  saveCorrections();
+  document.getElementById('save-modal').classList.add('open');
+}
+
+/* ════════════════════════════════════════════════════════
+   INIT
+   ════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  loadSavedData();
+  buildSidebar();
+  updateSidebar();
+  updateApiStatus();
+  renderWelcome();
+
+  // Close modals on overlay click
+  document.querySelectorAll('.overlay').forEach(o => {
+    o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
+  });
+
+  // Keyboard nav
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.isContentEditable) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   navigate(-1);
+  });
+});
+</script>
+</body>
+</html>
